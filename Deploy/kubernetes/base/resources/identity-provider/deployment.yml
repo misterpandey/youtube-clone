@@ -1,19 +1,19 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: api-gateway-deployment
+  name: identity-provider-deployment
 spec:
   selector:
     matchLabels:
-      app: api-gateway
+      app: identity-provider
   template:
     metadata:
       labels:
-        app: api-gateway
+        app: identity-provider
     spec:
       containers:
-      - name: api-gateway
-        image: api-gateway
+      - name: identity-provider
+        image: identity-provider
         imagePullPolicy: Always
         resources:
           requests:
@@ -37,6 +37,6 @@ spec:
         - configMapRef:
             name: common-config
         - configMapRef:
-            name: api-gateway-config
+            name: identity-provider-config
         - secretRef:
-            name: api-gateway-secret
+            name: identity-provider-secret
