@@ -3,7 +3,7 @@ kind: Deployment
 metadata:
   name: api-gateway
   labels:
-        app: api-gateway
+    app: api-gateway
 spec:
   selector:
     matchLabels:
